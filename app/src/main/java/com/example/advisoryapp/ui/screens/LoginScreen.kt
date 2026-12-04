@@ -99,7 +99,7 @@ fun LoginScreen(
         Spacer(modifier = Modifier.height(4.dp))
 
         Text(
-            text = "Masuk ke Portal VPL Consulting Advisory",
+            text = "Masuk ke Portal Tanya VPL Advisory",
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )

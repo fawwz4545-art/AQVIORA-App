@@ -78,7 +78,7 @@ fun AiChatbotSection(
         mutableStateListOf(
             ChatMessage(
                 isUser = false,
-                text = "Halo! Saya AQVIORA Business Assistant. Tanyakan masalah akuntansi, pajak, HPP, atau kontrol internal bisnis Anda secara gratis!",
+                text = "Halo! Saya Tanya VPL Business Assistant. Tanyakan masalah akuntansi, pajak, HPP, atau kontrol internal bisnis Anda secara gratis!",
                 category = PillarType.ACCOUNTING
             )
         )
@@ -125,7 +125,7 @@ fun AiChatbotSection(
                     Column {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                text = "AQVIORA Business Assistant",
+                                text = "Tanya VPL Business Assistant",
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface

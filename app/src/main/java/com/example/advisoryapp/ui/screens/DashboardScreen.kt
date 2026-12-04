@@ -111,7 +111,7 @@ fun DashboardScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "VPL CONSULTING CLIENT PORTAL",
+                            text = "TANYA VPL CLIENT PORTAL",
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.tertiary,

@@ -4,7 +4,6 @@ import androidx.compose.ui.graphics.Color
 
 // Light Theme Colors
 val ExecutiveNavy = Color(0xFF035BF9)
-val ExecutiveBlue = Color(0xFF1C2541)
 val AccentTeal = Color(0xFF0849BD)
 val AccentCyan = Color(0xFF90E0EF)
 
