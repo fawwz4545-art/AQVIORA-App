@@ -60,6 +60,10 @@ class AdvisoryViewModel(
         repository.toggleActionItem(id)
     }
 
+    fun markInvoiceAsPaid(id: String) {
+        repository.markInvoiceAsPaid(id)
+    }
+
     fun approveProposal(projectId: String) {
         repository.approveProposal(projectId)
     }

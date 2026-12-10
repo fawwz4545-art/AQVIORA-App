@@ -38,7 +38,11 @@ data class InvoiceItem(
     val invoiceNumber: String,
     val serviceName: String,
     val amount: Long,
+    val subtotal: Long = amount,
+    val taxAmount: Long = (amount * 0.11).toLong(),
     val issueDate: String,
     val dueDate: String,
-    val isPaid: Boolean
+    val isPaid: Boolean,
+    val paymentMethod: String = "BCA Virtual Account",
+    val vaNumber: String = "880123456789"
 )

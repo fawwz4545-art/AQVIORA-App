@@ -7,5 +7,6 @@ data class UserProfile(
     val email: String,
     val phone: String,
     val industry: String,
-    val businessScale: String = "Menengah (UKM)"
+    val businessScale: String = "Menengah (UKM)",
+    val role: String = "CLIENT"
 )

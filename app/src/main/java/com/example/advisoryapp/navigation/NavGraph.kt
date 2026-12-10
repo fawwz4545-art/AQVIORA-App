@@ -12,11 +12,14 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.advisoryapp.ui.AdvisoryViewModel
 import com.example.advisoryapp.ui.components.AdvisoryBottomNavBar
+import com.example.advisoryapp.ui.screens.ConsultantPortalScreen
 import com.example.advisoryapp.ui.screens.DashboardScreen
 import com.example.advisoryapp.ui.screens.DiagnosticScreen
 import com.example.advisoryapp.ui.screens.ExpertsScreen
 import com.example.advisoryapp.ui.screens.HomeScreen
+import com.example.advisoryapp.ui.screens.InvoiceDetailScreen
 import com.example.advisoryapp.ui.screens.LoginScreen
+import com.example.advisoryapp.ui.screens.PaymentScreen
 import com.example.advisoryapp.ui.screens.RegisterScreen
 
 @Composable
@@ -71,7 +74,34 @@ fun AdvisoryNavGraph(
             composable(Screen.Dashboard.route) {
                 DashboardScreen(
                     viewModel = viewModel,
-                    onNavigateToLogin = { navController.navigate(Screen.Login.route) }
+                    onNavigateToLogin = { navController.navigate(Screen.Login.route) },
+                    onNavigateToPayment = { invId -> navController.navigate(Screen.Payment.createRoute(invId)) },
+                    onNavigateToInvoiceDetail = { invId -> navController.navigate(Screen.InvoiceDetail.createRoute(invId)) },
+                    onNavigateToConsultantPortal = { navController.navigate(Screen.ConsultantPortal.route) }
+                )
+            }
+            composable(Screen.Payment.route) { backStackEntry ->
+                val invId = backStackEntry.arguments?.getString("invoiceId") ?: "inv-3"
+                PaymentScreen(
+                    invoiceId = invId,
+                    viewModel = viewModel,
+                    onPaymentSuccess = { navController.navigate(Screen.Dashboard.route) },
+                    onBack = { navController.popBackStack() }
+                )
+            }
+            composable(Screen.InvoiceDetail.route) { backStackEntry ->
+                val invId = backStackEntry.arguments?.getString("invoiceId") ?: "inv-3"
+                InvoiceDetailScreen(
+                    invoiceId = invId,
+                    viewModel = viewModel,
+                    onNavigateToPayment = { id -> navController.navigate(Screen.Payment.createRoute(id)) },
+                    onBack = { navController.popBackStack() }
+                )
+            }
+            composable(Screen.ConsultantPortal.route) {
+                ConsultantPortalScreen(
+                    viewModel = viewModel,
+                    onBackToClientPortal = { navController.navigate(Screen.Dashboard.route) }
                 )
             }
             composable(Screen.Login.route) {

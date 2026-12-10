@@ -7,4 +7,12 @@ sealed class Screen(val route: String, val label: String) {
     object Dashboard : Screen(route = "dashboard", label = "Dashboard")
     object Login : Screen(route = "login", label = "Login")
     object Register : Screen(route = "register", label = "Register")
+
+    object Payment : Screen(route = "payment/{invoiceId}", label = "Pembayaran") {
+        fun createRoute(invoiceId: String) = "payment/$invoiceId"
+    }
+    object InvoiceDetail : Screen(route = "invoice_detail/{invoiceId}", label = "Invoice Detail") {
+        fun createRoute(invoiceId: String) = "invoice_detail/$invoiceId"
+    }
+    object ConsultantPortal : Screen(route = "consultant_portal", label = "Portal Konsultan")
 }

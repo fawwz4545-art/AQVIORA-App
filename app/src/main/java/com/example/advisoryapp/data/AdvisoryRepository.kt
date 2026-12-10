@@ -602,6 +602,12 @@ class AdvisoryRepository(context: Context? = null) {
         }
     }
 
+    fun markInvoiceAsPaid(id: String) {
+        _invoices.value = _invoices.value.map { inv ->
+            if (inv.id == id) inv.copy(isPaid = true) else inv
+        }
+    }
+
     fun updateHealthScores(newResults: List<HealthResult>) {
         _healthResults.value = newResults
     }

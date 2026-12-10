@@ -3,9 +3,11 @@ package com.example.advisoryapp.ui.screens
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -70,7 +72,10 @@ import java.util.Locale
 fun DashboardScreen(
     viewModel: AdvisoryViewModel,
     modifier: Modifier = Modifier,
-    onNavigateToLogin: (() -> Unit)? = null
+    onNavigateToLogin: (() -> Unit)? = null,
+    onNavigateToPayment: ((String) -> Unit)? = null,
+    onNavigateToInvoiceDetail: ((String) -> Unit)? = null,
+    onNavigateToConsultantPortal: (() -> Unit)? = null
 ) {
     val currentUser by viewModel.currentUser.collectAsState()
     val healthResults by viewModel.healthResults.collectAsState()
@@ -110,13 +115,25 @@ fun DashboardScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "TANYA VPL CLIENT PORTAL",
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.tertiary,
-                            letterSpacing = 1.sp
-                        )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = "TANYA VPL CLIENT PORTAL",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.tertiary,
+                                letterSpacing = 1.sp
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Button(
+                                onClick = { onNavigateToConsultantPortal?.invoke() },
+                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary),
+                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
+                                shape = RoundedCornerShape(6.dp),
+                                modifier = Modifier.height(24.dp)
+                            ) {
+                                Text("Portal Konsultan ➔", fontSize = 9.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.onTertiary)
+                            }
+                        }
                         Text(
                             text = currentUser?.companyName ?: "Perusahaan Anda",
                             fontSize = 20.sp,
@@ -700,7 +717,9 @@ fun DashboardScreen(
                     } else {
                         items(invoices) { inv ->
                             Card(
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable { onNavigateToInvoiceDetail?.invoke(inv.id) },
                                 shape = RoundedCornerShape(16.dp),
                                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -765,7 +784,7 @@ fun DashboardScreen(
 
                                         if (!inv.isPaid) {
                                             Button(
-                                                onClick = { paymentToastMessage = "Instruksi pembayaran invoice ${inv.invoiceNumber} dikirim ke email." },
+                                                onClick = { onNavigateToPayment?.invoke(inv.id) },
                                                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                                                 shape = RoundedCornerShape(8.dp)
                                             ) {
